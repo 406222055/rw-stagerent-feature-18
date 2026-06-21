@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
       document.querySelectorAll(".tab-content").forEach((c) => c.classList.toggle("active", c.id === `tab-${name}`));
       if (name === "calendar") {
-        renderCalendar();
+        refreshCalendarIfVisible();
       }
     });
   });
@@ -115,6 +115,14 @@ async function loadOverview() {
   renderMetrics();
   renderInventoryPicker();
   renderOrders();
+  refreshCalendarIfVisible();
+}
+
+function refreshCalendarIfVisible() {
+  const calTab = document.getElementById("tab-calendar");
+  if (calTab && calTab.classList.contains("active")) {
+    renderCalendar();
+  }
 }
 
 function renderMetrics() {
@@ -212,12 +220,14 @@ async function createOrder(event) {
   toast("订单已创建，刷新后仍会保留。");
   event.currentTarget.reset();
   loadOverview();
+  refreshCalendarIfVisible();
 }
 
 async function outbound(id) {
   await request(`/api/orders/${id}/outbound`, { method: "POST" });
   toast("已出库，库存已扣减。");
   loadOverview();
+  refreshCalendarIfVisible();
 }
 
 async function returnOrder(id) {
@@ -236,6 +246,7 @@ async function returnOrder(id) {
   });
   toast("归还已登记，库存已恢复并重算损耗/逾期。");
   loadOverview();
+  refreshCalendarIfVisible();
 }
 
 async function settleOrder(id) {
@@ -243,6 +254,7 @@ async function settleOrder(id) {
   await request(`/api/orders/${id}/settle`, { method: "POST", body: JSON.stringify({ note }) });
   toast("订单已结算。");
   loadOverview();
+  refreshCalendarIfVisible();
 }
 
 async function cancelOrder(id) {
@@ -251,6 +263,7 @@ async function cancelOrder(id) {
   await request(`/api/orders/${id}/cancel`, { method: "POST", body: JSON.stringify({ fee, reason }) });
   toast("订单已取消，已出库订单会恢复库存。");
   loadOverview();
+  refreshCalendarIfVisible();
 }
 
 async function request(url, options = {}) {
