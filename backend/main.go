@@ -208,10 +208,10 @@ func (a *App) saveLocked() error {
 func seedData() StoreData {
 	now := time.Now().Format(time.RFC3339)
 	return StoreData{
-		NextID: 3,
+		NextID: 4,
 		Inventory: []Equipment{
-			{ID: "truss-01", Name: "铝合金灯架套装", Stock: 18, Available: 16, DailyRate: 320, ReplacementFee: 1800},
-			{ID: "beam-01", Name: "光束灯", Stock: 30, Available: 26, DailyRate: 180, ReplacementFee: 2600},
+			{ID: "truss-01", Name: "铝合金灯架套装", Stock: 18, Available: 15, DailyRate: 320, ReplacementFee: 1800},
+			{ID: "beam-01", Name: "光束灯", Stock: 30, Available: 24, DailyRate: 180, ReplacementFee: 2600},
 			{ID: "audio-01", Name: "线阵音响", Stock: 12, Available: 10, DailyRate: 450, ReplacementFee: 5200},
 			{ID: "led-01", Name: "LED 屏模块", Stock: 60, Available: 52, DailyRate: 90, ReplacementFee: 900},
 		},
@@ -229,6 +229,13 @@ func seedData() StoreData {
 				Lines:     []EquipmentLine{{EquipmentID: "audio-01", Quantity: 2}, {EquipmentID: "led-01", Quantity: 8}},
 				DamageFee: 900, OverdueFee: 0, CreatedAt: now, UpdatedAt: now,
 				Events: []Event{{At: now, Action: "创建订单", Note: "巡演设备租赁"}, {At: now, Action: "确认出库", Note: "现场已签收"}, {At: now, Action: "归还登记", Note: "1 块 LED 屏模块破损"}},
+			},
+			{
+				ID: "SR-0003", ClientName: "星月传媒", EventName: "周年庆典", StartDate: todayPlus(2), EndDate: todayPlus(4),
+				Status: StatusReserved, Deposit: 8000, TransportFee: 500, SetupFee: 1500, Discount: 0,
+				Lines:     []EquipmentLine{{EquipmentID: "truss-01", Quantity: 1}, {EquipmentID: "beam-01", Quantity: 2}},
+				CreatedAt: now, UpdatedAt: now,
+				Events: []Event{{At: now, Action: "创建订单", Note: "周年庆典设备预定"}},
 			},
 		},
 	}

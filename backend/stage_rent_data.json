@@ -1,11 +1,11 @@
 {
-  "nextId": 3,
+  "nextId": 4,
   "inventory": [
     {
       "id": "truss-01",
       "name": "铝合金灯架套装",
       "stock": 18,
-      "available": 16,
+      "available": 15,
       "dailyRate": 320,
       "replacementFee": 1800
     },
@@ -13,7 +13,7 @@
       "id": "beam-01",
       "name": "光束灯",
       "stock": 30,
-      "available": 26,
+      "available": 24,
       "dailyRate": 180,
       "replacementFee": 2600
     },
@@ -65,18 +65,18 @@
       "settlementNote": "",
       "events": [
         {
-          "at": "2026-06-21T14:19:50+08:00",
+          "at": "2026-06-21T15:48:24+08:00",
           "action": "创建订单",
           "note": "客户已支付押金"
         },
         {
-          "at": "2026-06-21T14:19:50+08:00",
+          "at": "2026-06-21T15:48:24+08:00",
           "action": "确认出库",
           "note": "设备已锁定库存"
         }
       ],
-      "createdAt": "2026-06-21T14:19:50+08:00",
-      "updatedAt": "2026-06-21T14:19:50+08:00"
+      "createdAt": "2026-06-21T15:48:24+08:00",
+      "updatedAt": "2026-06-21T15:48:24+08:00"
     },
     {
       "id": "SR-0002",
@@ -108,23 +108,61 @@
       "settlementNote": "",
       "events": [
         {
-          "at": "2026-06-21T14:19:50+08:00",
+          "at": "2026-06-21T15:48:24+08:00",
           "action": "创建订单",
           "note": "巡演设备租赁"
         },
         {
-          "at": "2026-06-21T14:19:50+08:00",
+          "at": "2026-06-21T15:48:24+08:00",
           "action": "确认出库",
           "note": "现场已签收"
         },
         {
-          "at": "2026-06-21T14:19:50+08:00",
+          "at": "2026-06-21T15:48:24+08:00",
           "action": "归还登记",
           "note": "1 块 LED 屏模块破损"
         }
       ],
-      "createdAt": "2026-06-21T14:19:50+08:00",
-      "updatedAt": "2026-06-21T14:19:50+08:00"
+      "createdAt": "2026-06-21T15:48:24+08:00",
+      "updatedAt": "2026-06-21T15:48:24+08:00"
+    },
+    {
+      "id": "SR-0003",
+      "clientName": "星月传媒",
+      "eventName": "周年庆典",
+      "startDate": "2026-06-23",
+      "endDate": "2026-06-25",
+      "status": "reserved",
+      "deposit": 8000,
+      "transportFee": 500,
+      "setupFee": 1500,
+      "discount": 0,
+      "lines": [
+        {
+          "equipmentId": "truss-01",
+          "quantity": 1
+        },
+        {
+          "equipmentId": "beam-01",
+          "quantity": 2
+        }
+      ],
+      "charges": null,
+      "damageFee": 0,
+      "overdueFee": 0,
+      "refundAmount": 0,
+      "payableAmount": 0,
+      "cancelFee": 0,
+      "settlementNote": "",
+      "events": [
+        {
+          "at": "2026-06-21T15:48:24+08:00",
+          "action": "创建订单",
+          "note": "周年庆典设备预定"
+        }
+      ],
+      "createdAt": "2026-06-21T15:48:24+08:00",
+      "updatedAt": "2026-06-21T15:48:24+08:00"
     }
   ]
 }
